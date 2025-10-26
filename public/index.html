@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for Leave</title>
+</head>
+<body>
+  <h1>Leave Application</h1>
+
+  <form id="leaveForm">
+    <input type="text" id="name" placeholder="Your Name" required /><br /><br />
+    <input type="date" id="startDate" required /><br /><br />
+    <input type="date" id="endDate" required /><br /><br />
+    <textarea id="reason" placeholder="Reason for leave"></textarea><br /><br />
+    <button type="submit">Apply</button>
+  </form>
+
+  <p id="message" style="color: green"></p>
+
+  <script>
+    document.getElementById('leaveForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const data = {
+        name: document.getElementById('name').value,
+        startDate: document.getElementById('startDate').value,
+        endDate: document.getElementById('endDate').value,
+        reason: document.getElementById('reason').value,
+      };
+
+      try {
+        const response = await fetch('/apply', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await response.json();
+        document.getElementById('message').textContent = result.message;
+
+        // Reset form
+        document.getElementById('leaveForm').reset();
+      } catch (err) {
+        document.getElementById('message').textContent = 'Error submitting leave';
+      }
+    });
+  </script>
+</body>
+</html>
